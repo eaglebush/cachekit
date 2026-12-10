@@ -24,7 +24,7 @@ var (
 // Get retrieves Json data from cache and converts it to the desired type
 func Get[T any](c ck.Cache, key string) (T, error) {
 	var data T
-	if c == nil {
+	if !ck.OK(c) {
 		return data, ErrCacheNotSet
 	}
 	if key == "" {
@@ -49,7 +49,7 @@ func Get[T any](c ck.Cache, key string) (T, error) {
 // If the exp is 0, it will use a default of 3 seconds
 // If the exp is -1, it will not set an expiration
 func Set[T any](c ck.Cache, key string, data T, exp int) error {
-	if c == nil {
+	if !ck.OK(c) {
 		return ErrCacheNotSet
 	}
 	if key == "" {
@@ -78,7 +78,7 @@ func Set[T any](c ck.Cache, key string, data T, exp int) error {
 // - loader: function that fetches from DB/source
 func GetOrLoad[T any](c ck.Cache, key string, exp int, allowEmpty bool, loader func() (T, error)) (T, ck.CacheSource, error) {
 	var data T
-	if c == nil {
+	if !ck.OK(c) {
 		return data, ck.FromNone, ErrCacheNotSet
 	}
 	if key == "" {
