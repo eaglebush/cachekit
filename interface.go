@@ -1,8 +1,10 @@
 package cachekit
 
+import "reflect"
+
 // Cache interface for cache
 type Cache interface {
-	
+
 	// Set a value to a key
 	// exp is in milliseconds
 	Set(key string, value []byte, exp int) error
@@ -40,4 +42,26 @@ type Cache interface {
 	// Expire the entry by key
 	// exp is in milliseconds
 	Expire(key string, exp int)
+}
+
+// OK checks if the cache is not nil
+func OK(c Cache) bool {
+	return !isInterfaceNil(c)
+}
+
+// isInterfaceNil checks if an interface is nil
+func isInterfaceNil(i any) bool {
+	if i == nil {
+		return true
+	}
+	iv := reflect.ValueOf(i)
+	if !iv.IsValid() {
+		return true
+	}
+	switch iv.Kind() {
+	case reflect.Pointer, reflect.Slice, reflect.Map, reflect.Func, reflect.Interface:
+		return iv.IsNil()
+	default:
+		return false
+	}
 }
